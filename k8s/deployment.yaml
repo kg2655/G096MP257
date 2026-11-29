@@ -19,8 +19,8 @@ spec:
     spec:
       containers:
         - name : mp257-container
-          image : mp257-api:1.0
-          imagePullPolicy : IfNotPresent
+          image : avimem/mp257-api:latest
+          imagePullPolicy : Always
 
           ports:
             - containerPort : 8000
