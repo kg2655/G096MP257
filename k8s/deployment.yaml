@@ -1,0 +1,48 @@
+apiVersion : apps/v1
+kind : Deployment
+
+metadata:
+  name : mp257-api
+
+spec:
+  replicas : 4
+
+  selector:
+    matchLabels:
+      app : mp257-api
+
+  template:
+    metadata:
+      labels:
+        app : mp257-api
+
+    spec:
+      containers:
+        - name : mp257-container
+          image : avimem/mp257-api:latest
+          imagePullPolicy : Always
+
+          ports:
+            - containerPort : 8000
+
+          readinessProbe:
+            httpGet:
+              path : /health
+              port : 8000
+            initialDelaySeconds : 10
+            periodSeconds : 10
+
+          livenessProbe:
+            httpGet:
+              path : /health
+              port : 8000
+            initialDelaySeconds : 20
+            periodSeconds : 15
+
+          resources:
+            requests:
+              memory : "256Mi"
+              cpu : "100m"
+            limits:
+              memory : "1Gi"
+              cpu : "1000m"
